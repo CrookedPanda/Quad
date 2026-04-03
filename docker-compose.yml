@@ -1,0 +1,45 @@
+services:
+  trivia-backend:
+    build:
+      context: Assignment-Quad-Backend
+      dockerfile: Dockerfile
+    container_name: assignment-backend
+    ports:
+      - "8071:8071"
+    env_file:
+      - .env
+    environment:
+      TRIVIA_URL: https://opentdb.com
+      SERVER_PORT: 8071
+    restart: unless-stopped
+
+  trivia-frontend:
+    build:
+      context: ./Assignment-Quad
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8071
+    container_name: assignment-frontend
+    ports:
+      - "8070:80"
+    depends_on:
+      - trivia-backend
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: assignment-redis
+    ports:
+      - "6379:6379"
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    command: redis-server --requirepass ${REDIS_PASSWORD} --maxmemory 4gb --maxmemory-policy allkeys-lru
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+          cpus: '1.5'
+        reservations:
+          memory: 3G
+          cpus: '1.5'
+    restart: unless-stopped
