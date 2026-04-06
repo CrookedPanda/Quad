@@ -16,6 +16,7 @@ const form = reactive({
 
 const minQuestionAmount = 1
 const maxQuestionAmount = 50
+const showError = ref(0)
 
 const requiredRule = (value) => !!value || 'This field is required.'
 const amountRule = (value) =>
@@ -81,8 +82,17 @@ async function submitForm() {
     ...(form.difficulty ? { difficulty: form.difficulty } : {}),
   }
 
-  await store.postTrivia(payload)
-  await router.push('/question')
+  const message = await store.postTrivia(payload)
+  console.log(message.response)
+  if (message?.response?.status === 500) {
+    showError.value = 500
+  }
+  else if (message?.response?.status === 429) {
+    showError.value = 429
+  }
+  else {
+    await router.push('/question')
+  }
 }
 </script>
 
@@ -151,6 +161,12 @@ async function submitForm() {
             Clear fields
           </v-btn>
         </div>
+        <v-alert v-if="showError === 500" :type="'error'" variant="tonal">
+          {{ 'Something went wrong, please try again later.' }}
+        </v-alert>
+        <v-alert v-else-if="showError === 429" :type="'error'" variant="tonal">
+          {{ 'The API is rate limited, please try again later.' }}
+        </v-alert>
       </v-form>
     </div>
   </div>

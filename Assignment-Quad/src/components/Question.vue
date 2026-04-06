@@ -62,8 +62,13 @@ function continueQuiz() {
       </v-alert>
 
       <v-card v-else class="pa-5">
-        <div class="text-caption mb-2">
-          {{ decodeHtml(currentQuestion.category) }} • {{ currentQuestion.difficulty }}
+        <div class="text-caption mb-2 d-flex justify-space-between w-100">
+          <span>
+            {{ decodeHtml(currentQuestion.category) }} • {{ currentQuestion.difficulty }}
+          </span>
+          <span>
+            {{ currentIndex + 1 }} / {{ store.questions.length }}
+          </span>
         </div>
 
         <div class="text-h6 mb-4">

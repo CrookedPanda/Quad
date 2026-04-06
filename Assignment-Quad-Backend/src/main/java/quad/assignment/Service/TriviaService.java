@@ -2,6 +2,7 @@ package quad.assignment.Service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+import reactor.core.publisher.Mono;
 import quad.assignment.Model.CategoryModel;
 import quad.assignment.Model.QuestionDisplayModel;
 import quad.assignment.Model.Request.TriviaRequest;
@@ -9,6 +10,7 @@ import quad.assignment.Model.Response.CategoryResponseOpenTDB;
 import quad.assignment.Model.Response.TriviaQuestionsResponse;
 import quad.assignment.Model.Response.TriviaResponse;
 import quad.assignment.Model.TriviaQuestionModel;
+import quad.assignment.Advice.GlobalExceptionHandler;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -42,6 +44,10 @@ public class TriviaService {
         List<TriviaQuestionModel> triviaQuestionModelList = webClient.get()
                 .uri(url)
                 .retrieve()
+                .onStatus(
+                        status -> status.value() == 429,
+                        response -> Mono.error(new RuntimeException("API limiet van 1 request per 5 seconde bereikt."))
+                )
                 .bodyToMono(TriviaResponse.class)
                 .map(TriviaResponse::getResults)
                 .map(results -> results.stream()

@@ -5,12 +5,12 @@ services:
       dockerfile: Dockerfile
     container_name: assignment-backend
     ports:
-      - "8071:8071"
+      - "8090:8090"
     env_file:
       - .env
     environment:
       TRIVIA_URL: https://opentdb.com
-      SERVER_PORT: 8071
+      SERVER_PORT: 8090
     restart: unless-stopped
 
   trivia-frontend:
@@ -18,10 +18,10 @@ services:
       context: ./Assignment-Quad
       dockerfile: Dockerfile
       args:
-        VITE_API_BASE_URL: http://localhost:8071
+        VITE_API_BASE_URL: http://localhost:8090
     container_name: assignment-frontend
     ports:
-      - "8070:80"
+      - "80:80"
     depends_on:
       - trivia-backend
     restart: unless-stopped

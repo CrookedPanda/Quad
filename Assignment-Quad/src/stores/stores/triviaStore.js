@@ -91,7 +91,7 @@ export const triviaStore = defineStore('trivia', {
         return data
       } catch (err) {
         this.error = err.response?.data?.message || err.message || 'Kan vragen niet laden'
-        throw err
+        return err
       } finally {
         this.loading = false
       }
