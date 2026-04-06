@@ -12,7 +12,9 @@ Stappen om het project te starten:
 1. Download het project als zip-bestand.
 2. Pak het project uit.
 3. Open de hoofdmap van het project.
+
 <img width="656" height="332" alt="image" src="https://github.com/user-attachments/assets/c8dfb84c-a110-4225-9428-092a323520e5" />
+
 5. Open de command prompt (cmd) in de hoofdmap.
 6. Voer het commando "docker compose up --build" uit.
 7. Open http://localhost in je browser.
