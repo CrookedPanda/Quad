@@ -10,7 +10,7 @@ import static org.mockito.Mockito.*;
 class RedisServiceTest {
 
     @Test
-    void saveAndStoreCorrectAnswerRedis() {
+    void saveAndStoreCorrectAnswerRedisTest() {
         // Arrange
         RedisTemplate<String, Object> redisTemplate = mock(RedisTemplate.class);
         ValueOperations<String, Object> valueOperations = mock(ValueOperations.class);
@@ -19,57 +19,57 @@ class RedisServiceTest {
         RedisService redisService = new RedisService(redisTemplate);
 
         // Act
-        redisService.saveCorrectAnswer("gen-1", "0", "Paris");
+        redisService.saveCorrectAnswer("1", "0", "Paris");
 
         // Assert
-        verify(valueOperations).set("trivia:answer:gen-10", "Paris");
+        verify(valueOperations).set("trivia:answer:10", "Paris");
     }
 
     @Test
-    void getCorrectAnswerRedis() {
+    void getCorrectAnswerRedisTest() {
         // Arrange
         RedisTemplate<String, Object> redisTemplate = mock(RedisTemplate.class);
         ValueOperations<String, Object> valueOperations = mock(ValueOperations.class);
         when(redisTemplate.opsForValue()).thenReturn(valueOperations);
-        when(valueOperations.get("trivia:answer:gen-10")).thenReturn("Paris");
+        when(valueOperations.get("trivia:answer:10")).thenReturn("Paris");
 
         RedisService redisService = new RedisService(redisTemplate);
 
         // Act
-        String result = redisService.getCorrectAnswer("gen-1", "0");
+        String result = redisService.getCorrectAnswer("1", "0");
 
         // Assert
         assertEquals("Paris", result);
-        verify(valueOperations).get("trivia:answer:gen-10");
+        verify(valueOperations).get("trivia:answer:10");
     }
 
     @Test
-    void getCorrectAnswerAsNull() {
+    void getCorrectAnswerAsNullTest() {
         // Arrange
         RedisTemplate<String, Object> redisTemplate = mock(RedisTemplate.class);
         ValueOperations<String, Object> valueOperations = mock(ValueOperations.class);
         when(redisTemplate.opsForValue()).thenReturn(valueOperations);
-        when(valueOperations.get("trivia:answer:gen-10")).thenReturn(null);
+        when(valueOperations.get("trivia:answer:10")).thenReturn(null);
 
         RedisService redisService = new RedisService(redisTemplate);
 
         // Act
-        String result = redisService.getCorrectAnswer("gen-1", "0");
+        String result = redisService.getCorrectAnswer("1", "0");
 
         // Assert
         assertNull(result);
     }
 
     @Test
-    void deleteQuestionAndAnswer() {
+    void deleteQuestionAndAnswerTest() {
         // Arrange
         RedisTemplate<String, Object> redisTemplate = mock(RedisTemplate.class);
         RedisService redisService = new RedisService(redisTemplate);
 
         // Act
-        redisService.deleteQuestion("gen-1", "0");
+        redisService.deleteQuestion("1", "0");
 
         // Assert
-        verify(redisTemplate).delete("trivia:answer:gen-10");
+        verify(redisTemplate).delete("trivia:answer:10");
     }
 }

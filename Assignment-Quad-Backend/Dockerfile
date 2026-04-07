@@ -18,7 +18,7 @@ RUN ./mvnw dependency:resolve
 COPY src ./src
 
 
-RUN ./mvnw package -DskipTests
+RUN ./mvnw package
 
 FROM eclipse-temurin:25-jre-jammy
 WORKDIR /app

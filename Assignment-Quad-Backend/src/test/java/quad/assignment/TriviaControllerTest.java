@@ -20,7 +20,7 @@ import static org.mockito.Mockito.*;
 class TriviaControllerTest {
 
     @Test
-    void getTriviaCategory_returnsCategoriesFromService() {
+    void getTriviaCategoryTest() {
         // Arrange
         TriviaService triviaService = mock(TriviaService.class);
         TriviaController controller = new TriviaController(triviaService);
@@ -41,7 +41,7 @@ class TriviaControllerTest {
     }
 
     @Test
-    void getTriviaDifficulty_returnsAllDifficultyValues() {
+    void getTriviaDifficultyTest() {
         // Arrange
         TriviaController controller = new TriviaController(mock(TriviaService.class));
 
@@ -54,17 +54,17 @@ class TriviaControllerTest {
     }
 
     @Test
-    void checkAnswer_returnsServiceResult() {
+    void checkAnswerAndResultTest() {
         // Arrange
         TriviaService triviaService = mock(TriviaService.class);
         TriviaController controller = new TriviaController(triviaService);
 
         AnswerModel answerModel = new AnswerModel();
         answerModel.setAnswer("Paris");
-        answerModel.setGeneratedId("gen-1");
+        answerModel.setGeneratedId("1");
         answerModel.setQuestionId("0");
 
-        when(triviaService.isCorrectAnswer("Paris", "gen-1", "0")).thenReturn(true);
+        when(triviaService.isCorrectAnswer("Paris", "1", "0")).thenReturn(true);
 
         // Act
         ResponseEntity<Boolean> response = controller.checkAnswer(answerModel);
@@ -72,11 +72,11 @@ class TriviaControllerTest {
         // Assert
         assertEquals(200, response.getStatusCode().value());
         assertTrue(response.getBody());
-        verify(triviaService).isCorrectAnswer("Paris", "gen-1", "0");
+        verify(triviaService).isCorrectAnswer("Paris", "1", "0");
     }
 
     @Test
-    void getTriviaQuestions_returnsQuestionsFromService() {
+    void getTriviaQuestionsTest() {
         // Arrange
         TriviaService triviaService = mock(TriviaService.class);
         TriviaController controller = new TriviaController(triviaService);

@@ -14,7 +14,7 @@ import static org.mockito.Mockito.*;
 class TriviaServiceTest {
 
     @Test
-    void mapTriviaQuestions_mapsFieldsAndIncludesAllAnswers() {
+    void mapTriviaQuestionsTest() {
         // Arrange
         TriviaService triviaService = new TriviaService(mock(org.springframework.web.reactive.function.client.WebClient.class), mock(RedisService.class));
 
@@ -27,14 +27,14 @@ class TriviaServiceTest {
         triviaQuestionModel.setIncorrect_answers(List.of("Oxygen", "Hydrogen", "Helium"));
 
         // Act
-        QuestionDisplayModel result = triviaService.mapTriviaQuestions(triviaQuestionModel, "gen-123");
+        QuestionDisplayModel result = triviaService.mapTriviaQuestions(triviaQuestionModel, "123");
 
         // Assert
         assertEquals("What is H2O?", result.getQuestion());
         assertEquals("Science", result.getCategory());
         assertEquals(Difficulty.MEDIUM, result.getDifficulty());
         assertEquals(Type.MULTIPLE, result.getType());
-        assertEquals("gen-123", result.getGeneratedId());
+        assertEquals("123", result.getGeneratedId());
         assertEquals(4, result.getAnswers().size());
         assertTrue(result.getAnswers().contains("Water"));
         assertTrue(result.getAnswers().contains("Oxygen"));
@@ -43,31 +43,31 @@ class TriviaServiceTest {
     }
 
     @Test
-    void isCorrectAnswer_returnsTrueWhenAnswerMatchesStoredValue() {
+    void isCorrectAnswerAndMatchingTest() {
         // Arrange
         RedisService redisService = mock(RedisService.class);
-        when(redisService.getCorrectAnswer("gen-1", "0")).thenReturn("Paris");
+        when(redisService.getCorrectAnswer("1", "0")).thenReturn("Paris");
 
         TriviaService triviaService = new TriviaService(mock(org.springframework.web.reactive.function.client.WebClient.class), redisService);
 
         // Act
-        Boolean result = triviaService.isCorrectAnswer("Paris", "gen-1", "0");
+        Boolean result = triviaService.isCorrectAnswer("Paris", "1", "0");
 
         // Assert
         assertTrue(result);
-        verify(redisService).getCorrectAnswer("gen-1", "0");
+        verify(redisService).getCorrectAnswer("1", "0");
     }
 
     @Test
-    void isCorrectAnswer_returnsFalseWhenAnswerDoesNotMatchStoredValue() {
+    void isCorrectAnswerNotMatchingTest() {
         // Arrange
         RedisService redisService = mock(RedisService.class);
-        when(redisService.getCorrectAnswer("gen-1", "0")).thenReturn("London");
+        when(redisService.getCorrectAnswer("1", "0")).thenReturn("London");
 
         TriviaService triviaService = new TriviaService(mock(org.springframework.web.reactive.function.client.WebClient.class), redisService);
 
         // Act
-        Boolean result = triviaService.isCorrectAnswer("Paris", "gen-1", "0");
+        Boolean result = triviaService.isCorrectAnswer("Paris", "1", "0");
 
         // Assert
         assertFalse(result);
